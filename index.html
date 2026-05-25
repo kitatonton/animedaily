@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>AnimeLux | Streaming Anime Sub Indo</title>
+    <!-- Google Fonts + Font Awesome 6 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at 10% 20%, rgba(26, 45, 80, 0.05) 0%, rgba(15, 30, 55, 0.02) 100%);
+            background-color: #f5f9ff;
+            color: #0a2540;
+        }
+
+        /* Scrollbar mewah */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #eef2f8;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b9d0f0;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #7fa9d0;
+        }
+
+        /* Navbar premium */
+        .navbar {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 0.9rem 2.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #0f2b4d, #1e6fdf);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+        .logo i {
+            background: none;
+            color: #1e6fdf;
+            margin-right: 6px;
+            font-size: 1.6rem;
+        }
+
+        .search-wrapper {
+            display: flex;
+            background: white;
+            border-radius: 60px;
+            padding: 0.2rem 0.2rem 0.2rem 1rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            border: 1px solid #e2edff;
+            transition: all 0.2s;
+            flex: 1;
+            max-width: 380px;
+        }
+        .search-wrapper:focus-within {
+            border-color: #3b82f6;
+            box-shadow: 0 4px 14px rgba(59,130,246,0.15);
+        }
+        .search-wrapper input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 0.7rem 0;
+            font-size: 0.9rem;
+            outline: none;
+        }
+        .search-wrapper button {
+            background: #1e6fdf;
+            border: none;
+            color: white;
+            padding: 0 1.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.85rem;
+        }
+        .search-wrapper button:hover {
+            background: #0f4d9e;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .nav-btn {
+            background: transparent;
+            border: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #2c3e66;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .nav-btn i {
+            font-size: 1rem;
+        }
+        .nav-btn.active {
+            background: #1e6fdf;
+            color: white;
+            box-shadow: 0 6px 12px rgba(30,111,223,0.2);
+        }
+        .nav-btn:hover:not(.active) {
+            background: #eef3ff;
+            color: #1e6fdf;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 2rem 2rem;
+        }
+
+        /* Section headers */
+        .section-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            margin: 1.5rem 0 1rem 0;
+            flex-wrap: wrap;
+        }
+        .section-header h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1e3b5c, #2b6cb0);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        /* Anime Grid premium */
+        .anime-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+            gap: 1.8rem;
+        }
+        .anime-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            cursor: pointer;
+            box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(59,130,246,0.1);
+        }
+        .anime-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 28px 32px -12px rgba(0, 80, 150, 0.25);
+            border-color: #3b82f680;
+        }
+        .anime-card img {
+            width: 100%;
+            aspect-ratio: 2/3;
+            object-fit: cover;
+            background: #eef2ff;
+        }
+        .anime-card .info {
+            padding: 1rem;
+        }
+        .anime-card h4 {
+            font-weight: 700;
+            font-size: 0.95rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .anime-card p {
+            font-size: 0.7rem;
+            color: #5b7a9a;
+            margin-top: 6px;
+        }
+
+        /* Jadwal */
+        .schedule-glass {
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 2rem;
+            padding: 1.5rem;
+            border: 1px solid rgba(59,130,246,0.2);
+        }
+        .day-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+            margin-bottom: 1.5rem;
+        }
+        .day-chip {
+            background: white;
+            border: 1px solid #cbdff2;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .day-chip.active {
+            background: #1e6fdf;
+            color: white;
+            border-color: #1e6fdf;
+        }
+
+        /* Detail page */
+        .detail-hero {
+            background: white;
+            border-radius: 2rem;
+            overflow: hidden;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            padding: 2rem;
+        }
+        .detail-poster img {
+            width: 240px;
+            border-radius: 28px;
+            box-shadow: 0 15px 30px -10px rgba(0,0,0,0.2);
+        }
+        .episode-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 0.7rem;
+            margin-top: 1rem;
+        }
+        .ep-btn {
+            background: #f0f5fe;
+            padding: 0.5rem;
+            border-radius: 20px;
+            text-align: center;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+        .ep-btn:hover {
+            background: #1e6fdf;
+            color: white;
+        }
+
+        /* Watch page */
+        .watch-container {
+            background: #0b1120;
+            border-radius: 2rem;
+            overflow: hidden;
+            box-shadow: 0 20px 35px -10px black;
+        }
+        .video-frame iframe {
+            width: 100%;
+            aspect-ratio: 16/9;
+            border: none;
+        }
+        .watch-info {
+            background: white;
+            padding: 1.5rem;
+        }
+        .server-selector {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 1rem 0;
+        }
+        .server-btn {
+            background: #eef3ff;
+            border: none;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .server-btn.active {
+            background: #1e6fdf;
+            color: white;
+        }
+
+        /* Batch list */
+        .batch-card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            border-left: 6px solid #1e6fdf;
+        }
+
+        .back-button {
+            background: #eef3ff;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #5e7e9e;
+            border-top: 1px solid #e2edff;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 700px) {
+            .navbar { padding: 1rem; }
+            .anime-grid { gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+            .detail-hero { flex-direction: column; align-items: center; text-align: center; }
+        }
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 3rem;
+            font-size: 1rem;
+            color: #1e6fdf;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <div class="logo"><i class="fas fa-film"></i> AnimeLux</div>
+    <div class="search-wrapper">
+        <input type="text" id="searchInput" placeholder="Cari anime... (contoh: boruto)">
+        <button id="searchBtn"><i class="fas fa-search"></i> Cari</button>
+    </div>
+    <div class="nav-links" id="navLinks">
+        <button class="nav-btn active" data-page="home"><i class="fas fa-home"></i> Home</button>
+        <button class="nav-btn" data-page="schedule"><i class="fas fa-calendar-week"></i> Jadwal</button>
+        <button class="nav-btn" data-page="ongoing"><i class="fas fa-fire"></i> Tayang</button>
+        <button class="nav-btn" data-page="completed"><i class="fas fa-check-circle"></i> Tamat</button>
+        <button class="nav-btn" data-page="genres"><i class="fas fa-tags"></i> Genre</button>
+        <button class="nav-btn" data-page="unlimited"><i class="fas fa-layer-group"></i> Semua</button>
+        <button class="nav-btn" data-page="batch"><i class="fas fa-download"></i> Batch</button>
+    </div>
+</div>
+
+<main class="container" id="mainContainer">
+    <div class="loading"><i class="fas fa-spinner fa-pulse"></i> Memuat pengalaman terbaik...</div>
+</main>
+
+<footer>
+    <i class="fas fa-tv"></i> AnimeLux · Sumber: sankavollerei.com · Streaming & Batch Sub Indo
+</footer>
+
+<script>
+    const BASE = 'https://www.sankavollerei.com/anime';
+    let currentState = { page: 'home', detailSlug: null, episodeSlug: null, currentServer: null };
+
+    async function fetchAPI(endpoint) {
+        try {
+            const res = await fetch(endpoint);
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const json = await res.json();
+            if (json.status !== 'success') throw new Error(json.message || 'Gagal');
+            return json.data;
+        } catch (err) {
+            console.error(`Error ${endpoint}`, err);
+            return null;
+        }
+    }
+
+    function renderAnimeCards(list) {
+        if (!list?.length) return '<div class="loading"><i class="fas fa-ban"></i> Tidak ada anime</div>';
+        return `<div class="anime-grid">` + list.map(anime => {
+            const title = anime.title || anime.name || 'Tanpa Judul';
+            const slug = anime.slug || anime.id || title.toLowerCase().replace(/\s+/g, '-');
+            const poster = anime.poster_url || anime.image || anime.poster || 'https://via.placeholder.com/300x450?text=No+Image';
+            const eps = anime.episodes ? `${anime.episodes} eps` : (anime.status || '');
+            return `<div class="anime-card" data-slug="${slug}">
+                        <img src="${poster}" loading="lazy" alt="${title}">
+                        <div class="info">
+                            <h4>${title.substring(0, 35)}</h4>
+                            <p>${eps}</p>
+                        </div>
+                    </div>`;
+        }).join('') + `</div>`;
+    }
+
+    function attachCardEvents() {
+        document.querySelectorAll('.anime-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const slug = card.dataset.slug;
+                if (slug) navigateTo('detail', { slug });
+            });
+        });
+    }
+
+    function navigateTo(page, params = {}) {
+        currentState.page = page;
+        if (params.slug) currentState.detailSlug = params.slug;
+        if (params.episodeSlug) currentState.episodeSlug = params.episodeSlug;
+        renderPage();
+    }
+
+    async function renderPage() {
+        const container = document.getElementById('mainContainer');
+        container.innerHTML = `<div class="loading"><i class="fas fa-spinner fa-pulse"></i> Loading ...</div>`;
+        // update active nav
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            if (btn.dataset.page === currentState.page) btn.classList.add('active');
+            else btn.classList.remove('active');
+        });
+
+        switch(currentState.page) {
+            case 'home': await renderHome(); break;
+            case 'schedule': await renderSchedule(); break;
+            case 'ongoing': await renderList('ongoing'); break;
+            case 'completed': await renderList('completed'); break;
+            case 'genres': await renderGenres(); break;
+            case 'unlimited': await renderUnlimited(); break;
+            case 'batch': await renderBatchMain(); break;
+            case 'detail': await renderDetail(currentState.detailSlug); break;
+            case 'watch': await renderWatch(currentState.episodeSlug); break;
+            case 'search': await renderSearch(currentState.searchKeyword); break;
+            case 'genreAnime': await renderGenreAnime(currentState.genreSlug); break;
+            default: await renderHome();
+        }
+    }
+
+    async function renderHome() {
+        const data = await fetchAPI(`${BASE}/home`);
+        const popular = data?.popular || data?.trending || [];
+        const latest = data?.latest || [];
+        let html = `<div class="section-header"><h2><i class="fas fa-chart-line"></i> Tren & Populer</h2></div>`;
+        html += renderAnimeCards(popular);
+        html += `<div class="section-header"><h2><i class="fas fa-clock"></i> Rilis Terbaru</h2></div>`;
+        html += renderAnimeCards(latest);
+        document.getElementById('mainContainer').innerHTML = html;
+        attachCardEvents();
+    }
+
+    async function renderSchedule() {
+        const data = await fetchAPI(`${BASE}/schedule`);
+        if (!data) { document.getElementById('mainContainer').innerHTML = '<div class="loading">Gagal memuat jadwal</div>'; return; }
+        const days = ['monday','tuesday','wednesday','thursday','friday','saturday','sunday'];
+        let active = currentState.scheduleDay || 'monday';
+        let list = data[active] || [];
+        let html = `<div class="schedule-glass">
+            <h3><i class="fas fa-calendar-alt"></i> Jadwal Rilis Mingguan</h3>
+            <div class="day-group">`;
+        days.forEach(day => {
+            html += `<button class="day-chip ${active===day ? 'active':''}" data-day="${day}">${day.charAt(0).toUpperCase()+day.slice(1)}</button>`;
+        });
+        html += `</div><div id="scheduleList">`;
+        if(!list.length) html += `<p>Tidak ada episode hari ini</p>`;
+        list.forEach(ep => {
+            html += `<div class="batch-card" data-ep-slug="${ep.slug || ep.episode_slug}">
+                        <span><strong>${ep.anime_title || '?'}</strong> - Ep ${ep.episode || ep.num}</span>
+                        <span><i class="fas fa-clock"></i> ${ep.time || '00:00'}</span>
+                    </div>`;
+        });
+        html += `</div></div>`;
+        document.getElementById('mainContainer').innerHTML = html;
+        document.querySelectorAll('.day-chip').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                currentState.scheduleDay = btn.dataset.day;
+                renderSchedule();
+            });
+        });
+        document.querySelectorAll('[data-ep-slug]').forEach(el => {
+            el.addEventListener('click', () => navigateTo('watch', { episodeSlug: el.dataset.epSlug }));
+        });
+    }
+
+    async function renderList(type) {
+        const endpoint = type === 'ongoing' ? `${BASE}/ongoing-anime?page=1` : `${BASE}/complete-anime?page=1`;
+        const data = await fetchAPI(endpoint);
+        const list = data?.anime_list || data?.data || data || [];
+        const title = type === 'ongoing' ? 'Sedang Tayang' : 'Anime Tamat';
+        document.getElementById('mainContainer').innerHTML = `<div class="section-header"><h2><i class="fas ${type==='ongoing'?'fa-fire':'fa-check-circle'}"></i> ${title}</h2></div>${renderAnimeCards(list)}`;
+        attachCardEvents();
+    }
+
+    async function renderGenres() {
+        const data = await fetchAPI(`${BASE}/genre`);
+        const genres = data?.genres || data || [];
+        let html = `<h2><i class="fas fa-tags"></i> Semua Genre</h2><div class="day-group" style="margin-top:1rem;">`;
+        genres.forEach(g => {
+            const slug = g.slug || g.name || g;
+            html += `<button class="day-chip" data-genre="${slug}">${g.name || g}</button>`;
+        });
+        html += `</div>`;
+        document.getElementById('mainContainer').innerHTML = html;
+        document.querySelectorAll('[data-genre]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentState.genreSlug = btn.dataset.genre;
+                currentState.page = 'genreAnime';
+                renderPage();
+            });
+        });
+    }
+
+    async function renderGenreAnime(genre) {
+        const data = await fetchAPI(`${BASE}/genre/${encodeURIComponent(genre)}?page=1`);
+        const list = data?.anime_list || data?.data || data || [];
+        document.getElementById('mainContainer').innerHTML = `<button class="back-button" id="backGenreBtn"><i class="fas fa-arrow-left"></i> Kembali ke Genre</button>
+        <h2><i class="fas fa-tag"></i> Genre: ${genre}</h2>${renderAnimeCards(list)}`;
+        document.getElementById('backGenreBtn')?.addEventListener('click', () => navigateTo('genres'));
+        attachCardEvents();
+    }
+
+    async function renderUnlimited() {
+        const data = await fetchAPI(`${BASE}/unlimited`);
+        let all = data?.anime_list || data?.data || data || [];
+        if(!Array.isArray(all)) all = [];
+        document.getElementById('mainContainer').innerHTML = `<h2><i class="fas fa-database"></i> Semua Anime (Unlimited)</h2>${renderAnimeCards(all.slice(0,60))}<p class="loading" style="justify-content:center;">Total ${all.length} judul · tampil 60</p>`;
+        attachCardEvents();
+    }
+
+    async function renderBatchMain() {
+        // kita coba ambil batch contoh dari endpoint batch yang diberikan user: /batch/jshk-s2-batch-sub-indo
+        // tapi kita buat daftar bebas: pengguna bisa memasukkan slug batch atau tampilkan form
+        let html = `<h2><i class="fas fa-download"></i> Batch Download Anime</h2>
+        <div class="schedule-glass"><p>Cari batch dengan format: <code>nama-anime-batch-sub-indo</code></p>
+        <div class="search-wrapper" style="max-width:100%; margin:1rem 0;"><input type="text" id="batchSlugInput" placeholder="Contoh: jshk-s2-batch-sub-indo">
+        <button id="fetchBatchBtn"><i class="fas fa-download"></i> Ambil Batch</button></div>
+        <div id="batchResult"></div></div>`;
+        document.getElementById('mainContainer').innerHTML = html;
+        document.getElementById('fetchBatchBtn').addEventListener('click', async () => {
+            const slug = document.getElementById('batchSlugInput').value.trim();
+            if(!slug) return;
+            const data = await fetchAPI(`${BASE}/batch/${slug}`);
+            const resultDiv = document.getElementById('batchResult');
+            if(!data) { resultDiv.innerHTML = '<p>Batch tidak ditemukan</p>'; return; }
+            let linksHtml = `<h3>${data.title || slug}</h3>`;
+            if(data.download_links) {
+                for(let [quality, url] of Object.entries(data.download_links)) {
+                    linksHtml += `<div class="batch-card"><span><i class="fas fa-file-zipper"></i> ${quality}</span><a href="${url}" target="_blank" style="background:#1e6fdf; color:white; padding:0.2rem 1rem; border-radius:40px; text-decoration:none;">Download</a></div>`;
+                }
+            } else if(data.links) {
+                data.links.forEach(link => {
+                    linksHtml += `<div class="batch-card"><span>${link.quality || 'Link'}</span><a href="${link.url}" target="_blank">Download</a></div>`;
+                });
+            } else {
+                linksHtml += `<p>Link tidak tersedia</p>`;
+            }
+            resultDiv.innerHTML = linksHtml;
+        });
+    }
+
+    async function renderDetail(slug) {
+        if(!slug) return;
+        const data = await fetchAPI(`${BASE}/anime/${slug}`);
+        if(!data) { document.getElementById('mainContainer').innerHTML = '<div class="loading">Detail tidak ada</div>'; return; }
+        const info = data.info || data;
+        const episodes = data.episodes || data.episode_list || [];
+        let html = `<button class="back-button" id="backHome"><i class="fas fa-arrow-left"></i> Kembali</button>
+        <div class="detail-hero">
+            <div class="detail-poster"><img src="${info.poster_url || info.image || 'https://via.placeholder.com/300x450'}" alt="${info.title}"></div>
+            <div style="flex:1"><h2>${info.title}</h2>
+            <p><i class="fas fa-star"></i> ${info.score || '?'} · <i class="fas fa-tv"></i> ${info.status || '-'}</p>
+            <p><i class="fas fa-tags"></i> ${info.genres?.join(', ') || '-'}</p>
+            <p>${info.synopsis || 'Sinopsis tidak tersedia.'}</p>
+            <h3 style="margin-top:1rem;"><i class="fas fa-list"></i> Daftar Episode</h3>
+            <div class="episode-buttons" id="epList">`;
+        episodes.forEach(ep => {
+            const epSlug = ep.slug || ep.episode_slug || `${slug}-episode-${ep.episode_num}`;
+            html += `<div class="ep-btn" data-ep-slug="${epSlug}">Ep ${ep.episode_num || ep.episode || '?'}</div>`;
+        });
+        html += `</div></div></div>`;
+        document.getElementById('mainContainer').innerHTML = html;
+        document.getElementById('backHome').addEventListener('click', () => navigateTo('home'));
+        document.querySelectorAll('.ep-btn').forEach(btn => {
+            btn.addEventListener('click', () => navigateTo('watch', { episodeSlug: btn.dataset.epSlug }));
+        });
+    }
+
+    async function renderWatch(episodeSlug) {
+        if(!episodeSlug) return;
+        const data = await fetchAPI(`${BASE}/episode/${episodeSlug}`);
+        if(!data) { document.getElementById('mainContainer').innerHTML = '<div class="loading">Episode tidak ditemukan</div>'; return; }
+        let servers = data.servers || [];
+        let currentSrc = '';
+        if(servers.length) currentSrc = servers[0].url || servers[0].embed_url;
+        else currentSrc = data.streaming_url || data.embed_url || '';
+        const animeTitle = data.anime_title || 'Anime';
+        const epNum = data.episode_num || data.episode || '';
+        let html = `<button class="back-button" id="backDetail"><i class="fas fa-arrow-left"></i> Kembali ke Detail</button>
+        <div class="watch-container">
+            <div class="video-frame"><iframe src="${currentSrc}" frameborder="0" allowfullscreen></iframe></div>
+            <div class="watch-info">
+                <h3>${animeTitle} - Episode ${epNum}</h3>
+                ${servers.length ? `<div class="server-selector" id="serverList"></div>` : ''}
+                <p><i class="fas fa-info-circle"></i> Jika player error, coba pilih server lain.</p>
+            </div>
+        </div>`;
+        document.getElementById('mainContainer').innerHTML = html;
+        if(servers.length) {
+            const serverDiv = document.getElementById('serverList');
+            servers.forEach((srv, idx) => {
+                const btn = document.createElement('button');
+                btn.className = `server-btn ${idx===0 ? 'active':''}`;
+                btn.innerText = srv.name || `Server ${idx+1}`;
+                btn.onclick = () => {
+                    document.querySelector('.video-frame iframe').src = srv.url || srv.embed_url;
+                    document.querySelectorAll('.server-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                };
+                serverDiv.appendChild(btn);
+            });
+        }
+        document.getElementById('backDetail')?.addEventListener('click', () => {
+            if(currentState.detailSlug) navigateTo('detail', { slug: currentState.detailSlug });
+            else navigateTo('home');
+        });
+    }
+
+    async function renderSearch(keyword) {
+        if(!keyword) return;
+        const data = await fetchAPI(`${BASE}/search/${encodeURIComponent(keyword)}`);
+        const results = data?.results || data?.anime_list || data || [];
+        document.getElementById('mainContainer').innerHTML = `<button class="back-button" id="searchBack"><i class="fas fa-arrow-left"></i> Kembali</button>
+        <h2><i class="fas fa-search"></i> Hasil untuk "${keyword}"</h2>${renderAnimeCards(results)}`;
+        document.getElementById('searchBack')?.addEventListener('click', () => navigateTo('home'));
+        attachCardEvents();
+    }
+
+    // Event listeners navbar & search
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const page = btn.dataset.page;
+            if(page === 'genres') navigateTo('genres');
+            else if(page === 'schedule') navigateTo('schedule');
+            else if(page === 'ongoing') navigateTo('ongoing');
+            else if(page === 'completed') navigateTo('completed');
+            else if(page === 'unlimited') navigateTo('unlimited');
+            else if(page === 'batch') navigateTo('batch');
+            else navigateTo('home');
+        });
+    });
+    document.getElementById('searchBtn').addEventListener('click', () => {
+        const kw = document.getElementById('searchInput').value.trim();
+        if(kw) {
+            currentState.searchKeyword = kw;
+            navigateTo('search');
+        }
+    });
+    document.getElementById('searchInput').addEventListener('keypress', e => e.key === 'Enter' && document.getElementById('searchBtn').click());
+
+    navigateTo('home');
+</script>
+</body>
+</html>
